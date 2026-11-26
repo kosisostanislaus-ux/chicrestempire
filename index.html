@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chicrestempire | Shoes, Bags and Little Steps</title>
+  <meta name="description" content="Handpicked shoes and bags for women, men, kids and babies. Retail and wholesale, delivered across Nigeria and the UK." />
+  <meta name="theme-color" content="#17121D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <div class="pre-brand"><span class="pre-mark" id="preMark"></span><span class="pre-word" id="preWord"></span></div>
+      <div class="pre-line"><i></i></div>
+      <div class="pre-sub">Lagos and London</div>
+    </div>
+  </div>
+
+  <!-- Page transition curtain -->
+  <div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-mark" id="curtainMark"></div></div>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    <div class="marquee" id="announce">
+      <div class="marquee-track"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="wrap header-in">
+      <button class="icon-btn only-mobile" data-act="open-menu" aria-label="Open menu"></button>
+      <a href="#home" class="logo" aria-label="Chicrestempire home"></a>
+      <nav class="nav only-desktop" aria-label="Main">
+        <a href="#shop" data-nav="shop">Shop all</a>
+        <a href="#shop-women" data-nav="shop-women">Women</a>
+        <a href="#shop-men" data-nav="shop-men">Men</a>
+        <a href="#shop-kids" data-nav="shop-kids">Kids</a>
+        <a href="#shop-baby" data-nav="shop-baby">Baby</a>
+        <a href="#shop-bags" data-nav="shop-bags">Bags</a>
+        <a href="#about" data-nav="about">Our story</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="currency" id="currency" role="group" aria-label="Currency"></div>
+        <button class="icon-btn" data-act="open-search" aria-label="Search" id="btnSearch"></button>
+        <a class="icon-btn only-desktop" href="#account" aria-label="Account" id="btnAccount"></a>
+        <a class="icon-btn" href="#wishlist" aria-label="Wishlist" id="btnWish"><span class="badge" data-count="wish"></span></a>
+        <button class="icon-btn" data-act="open-cart" aria-label="Cart" id="btnCart"><span class="badge" data-count="cart"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer id="footer"></footer>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="tabbar" aria-label="Quick">
+    <a href="#home" data-tab="home"><span class="tab-ico" data-i="home"></span><span>Home</span></a>
+    <a href="#shop" data-tab="shop"><span class="tab-ico" data-i="shop"></span><span>Shop</span></a>
+    <button data-act="open-cart" data-tab="cart"><span class="tab-ico" data-i="bag"><span class="badge" data-count="cart"></span></span><span>Cart</span></button>
+    <a href="#wishlist" data-tab="wishlist"><span class="tab-ico" data-i="heart"><span class="badge" data-count="wish"></span></span><span>Wishlist</span></a>
+    <a href="#account" data-tab="account"><span class="tab-ico" data-i="user"></span><span>Account</span></a>
+    <i class="tab-ind"></i>
+  </nav>
+
+  <!-- Floating contact -->
+  <div class="floats">
+    <a class="float float-wa" id="floatWa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"></a>
+    <button class="float float-chat" data-act="toggle-chat" aria-label="Open live chat"></button>
+  </div>
+
+  <!-- Chat panel -->
+  <section class="chat" id="chat" aria-label="Live chat" hidden>
+    <header class="chat-head">
+      <img src="assets/img/founder.jpg" alt="" />
+      <div><strong>Chat with Chicrestempire</strong><small><i class="dot"></i>Usually replies in a few minutes</small></div>
+      <button class="icon-btn" data-act="toggle-chat" aria-label="Close chat"></button>
+    </header>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-quick" id="chatQuick"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Type a message" autocomplete="off" />
+      <button aria-label="Send" class="chat-send"></button>
+    </form>
+  </section>
+
+  <!-- Drawers -->
+  <div class="scrim" id="scrim" data-act="close-all"></div>
+
+  <aside class="drawer drawer-left" id="menu" aria-label="Menu"></aside>
+  <aside class="drawer drawer-right" id="cartDrawer" aria-label="Shopping cart"></aside>
+  <aside class="drawer drawer-right" id="filterDrawer" aria-label="Filters"></aside>
+
+  <div class="search" id="search" aria-label="Search" hidden>
+    <div class="wrap search-in">
+      <div class="search-bar">
+        <span class="s-ico"></span>
+        <input id="searchInput" type="search" placeholder="Search loafers, kids sneakers, bags" autocomplete="off" />
+        <button class="icon-btn" data-act="close-all" aria-label="Close search"></button>
+      </div>
+      <div class="search-chips" id="searchChips"></div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
