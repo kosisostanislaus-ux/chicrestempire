@@ -62,6 +62,21 @@
     catKids: '<circle class="blob" cx="16" cy="20" r="10"/><path d="M7 32V23l6-1 3.4 3.4 6-1.8 3.8-5.6h3.6c1.7 4.6 5.3 6.3 8.8 7.2 1.7.4 2.4 1.7 2.4 3.4V32z"/><rect x="7" y="32" width="34" height="5" rx="2.5"/><path d="M12 42.5h.01M19 43.5h.01M26 42.5h.01M33 43.5h.01M40 42.5h.01" stroke-width="2.6"/>',
     catBaby: '<circle class="blob" cx="24" cy="19" r="10"/><path d="M8 34.5c0-7.5 3.4-13.5 9.5-13.5h6.5c3 0 5 3 8.2 4.2 4.2 1.6 8.8 3 8.8 7.4v1.9z"/><path d="M8 34.5h33c0 2-1.6 3.5-3.6 3.5H11.6C9.6 38 8 36.5 8 34.5z"/><path d="M14.5 25.5h13"/><circle cx="31" cy="30" r="2.6"/><path d="M29 27.6h.01M33 27.6h.01" stroke-width="2.2"/>',
     catBag: '<circle class="blob" cx="31" cy="27" r="11"/><path d="M10 18h28l-2.2 22.5H12.2z"/><path d="M18 18v-3a6 6 0 0 1 12 0v3"/><path d="M10.6 25.5h26.8"/><rect x="21.2" y="23" width="5.6" height="5" rx="1.4"/>',
+
+    catSolar: '<circle class="blob" cx="33" cy="14" r="9"/><circle cx="33" cy="14" r="4"/><path d="M33 5.5v2.2M41.5 14h-2.2M39 8l-1.5 1.5M27 8l1.5 1.5M39 20l-1.5-1.5"/><path d="M8 24h23l4 12H5z"/><path d="M6.5 30h27M15.7 24l-.7 12M23.3 24l1.5 12"/><path d="M20 36v6M14 42h12"/>',
+    catSofa: '<circle class="blob" cx="15" cy="16" r="9"/><path d="M10 26v-6a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v6"/><path d="M6 27a3 3 0 0 1 6 0v3h24v-3a3 3 0 0 1 6 0v8H6z"/><path d="M9 35v4M39 35v4M24 17v13"/>',
+    catPot: '<circle class="blob" cx="32" cy="15" r="9"/><path d="M10 24h28v10a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M10 27H6M38 27h4"/><path d="M9 24c2-4 8-6 15-6s13 2 15 6"/><path d="M22 18v-2h4v2"/><path d="M18 12c-1.5-2 1.5-3 0-5M24 11c-1.5-2 1.5-3 0-5M30 12c-1.5-2 1.5-3 0-5"/>',
+    catPhone: '<circle class="blob" cx="16" cy="18" r="10"/><rect x="5" y="12" width="23" height="16" rx="2.2"/><path d="M2.5 31.5h28l-1.6 3H4.1z"/><rect x="32" y="15" width="12" height="22" rx="2.8"/><path d="M36.5 33.5h3"/>',
+    catDress: '<circle class="blob" cx="30" cy="16" r="9"/><path d="M19 5v7M29 5v7"/><path d="M18.5 12h11l-1 8h-9z"/><path d="M19.5 20 12 40c8 2.6 16 2.6 24 0l-7.5-20"/><path d="M22 26l-3 12M26 26l3 12"/>',
+    catShirt: '<circle class="blob" cx="34" cy="30" r="9"/><path d="M17 7 8 12l3 9 4-2v21h18V19l4 2 3-9-9-5"/><path d="M17 7c2 3 4.5 5 7 7 2.5-2 5-4 7-7"/><path d="M24 14v26"/><path d="M24 19h.01M24 25h.01M24 31h.01" stroke-width="2.4"/>',
+    catRomper: '<circle class="blob" cx="15" cy="15" r="9"/><path d="M17 8h14l3 6 5 3-3 6-4-2v10a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6V21l-4 2-3-6 5-3z"/><path d="M20 8c0 3 2 4.5 4 4.5s4-1.5 4-4.5"/><path d="M21 34h.01M24 34h.01M27 34h.01" stroke-width="2.4"/>',
+    catPerfume: '<circle class="blob" cx="17" cy="31" r="10"/><rect x="12" y="20" width="22" height="20" rx="5"/><path d="M19 20v-4h8v4"/><rect x="18" y="9" width="10" height="7" rx="1.5"/><path d="M17 29h12"/><path d="M33 11h.01M36.5 8.5h.01M36.5 13.5h.01M40 11h.01" stroke-width="2.2"/>',
+    catJar: '<circle class="blob" cx="34" cy="14" r="9"/><rect x="7" y="19" width="20" height="5" rx="1.5"/><path d="M8 24h18v14a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z"/><path d="M12 31h10"/><path d="M31 22h9v17a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z"/><path d="M33 22v-4h5v4"/><path d="M33.5 18v-3.5a2 2 0 0 1 4 0V18"/>',
+    catWig: '<circle class="blob" cx="24" cy="18" r="11"/><path d="M13 34c-1-4-2-8-2-13a13 13 0 0 1 26 0c0 5-1 9-2 13"/><path d="M18 22c0 5 2.7 9 6 9s6-4 6-9"/><path d="M15 20c4-1 9-4 11-8 2 4 5 6 7 7"/><path d="M21 31v4M27 31v4"/><path d="M14 43c2-4 6-6 10-6s8 2 10 6"/>',
+    catPill: '<circle class="blob" cx="16" cy="16" r="10"/><g transform="rotate(-40 21 22)"><rect x="7" y="16" width="28" height="12" rx="6"/><path d="M21 16v12"/></g><path d="M31 41c0-7 4-11 11-12 0 7-4 11-11 12z"/><path d="M31 41c2-4 5-7 8.5-9"/>',
+    catRing: '<circle class="blob" cx="33" cy="33" r="9"/><circle cx="24" cy="31" r="10"/><path d="M18 14l3-5h6l3 5-6 6z"/><path d="M18 14h12M22 14l2 6 2-6"/><path d="M38 8c.3 1.8 1 2.5 2.8 2.8-1.8.3-2.5 1-2.8 2.8-.3-1.8-1-2.5-2.8-2.8 1.8-.3 2.5-1 2.8-2.8z"/>',
+    catBear: '<circle class="blob" cx="33" cy="33" r="9"/><circle cx="17" cy="11" r="3.2"/><circle cx="31" cy="11" r="3.2"/><circle cx="24" cy="18" r="8"/><ellipse cx="24" cy="34.5" rx="9" ry="7.5"/><path d="M21.5 17h.01M26.5 17h.01" stroke-width="2.4"/><path d="M22.4 21c1 .8 2.2.8 3.2 0"/><path d="M15.5 31l-4.5 3M32.5 31l4.5 3"/>',
+    catBox: '<circle class="blob" cx="16" cy="32" r="10"/><path d="M8 18l16-7 16 7v16l-16 7-16-7z"/><path d="M8 18l16 7 16-7M24 25v16M16 14.5l16 7"/><path d="M39 2c.4 2.6 1.4 3.6 4 4-2.6.4-3.6 1.4-4 4-.4-2.6-1.4-3.6-4-4 2.6-.4 3.6-1.4 4-4z"/>',
   };
 
   window.icon = function (name, cls = "", size) {
@@ -78,7 +93,8 @@
     GBP: '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#1F3A8A"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8243A" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8243A" stroke-width="7"/></svg>',
   };
 
-  /* Brand mark: an ember crest tile with a crown, tilted like a tag */
-  window.MARK = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3824F"/><stop offset="1" stop-color="#C2372A"/></linearGradient></defs><rect x="4" y="4" width="32" height="32" rx="9" fill="url(#mkg)"/><path d="M12.2 25 11.2 15.2l4.9 3.9 3.9-5.9 3.9 5.9 4.9-3.9-1 9.8z" fill="#fff"/><rect x="12.2" y="27" width="15.6" height="2.4" rx="1.2" fill="#fff"/></svg>';
-  window.WORDMARK = '<span class="wm"><b>Chicrest</b>empire</span>';
+  /* Brand mark: a CE monogram. The C is an open ember ring, the E sits inside it,
+     and a four point jewel crowns the C where it opens. */
+  window.MARK = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mkg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B83A26"/><stop offset=".55" stop-color="#E35A35"/><stop offset="1" stop-color="#F6A36A"/></linearGradient></defs><path d="M31.5 10.4A15 15 0 1 0 31.5 29.6" fill="none" stroke="url(#mkg)" stroke-width="3.4" stroke-linecap="round"/><path d="M15 13.5v13M15 13.5h10.5M15 20h7.5M15 26.5h10.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.5 5.2l1.35 3.85 3.85 1.35-3.85 1.35-1.35 3.85-1.35-3.85-3.85-1.35 3.85-1.35z" fill="#F6A36A"/></svg>';
+  window.WORDMARK = '<span class="wm"><b>Chicrest</b><em>Empire</em></span>';
 })();

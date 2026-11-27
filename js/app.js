@@ -27,7 +27,14 @@
   /* ---------- Helpers ---------- */
   const P = (id) => PRODUCTS.find((p) => p.id === id);
   const catOf = (id) => CATEGORIES.find((c) => c.id === id);
-  const catName = (id) => (catOf(id) || {}).name || "";
+  const catName = (id) => esc((catOf(id) || {}).name || "");
+  const catShort = (id) => { const c = catOf(id) || {}; return esc(c.short || c.name || ""); };
+  const catCount = (id) => PRODUCTS.filter((p) => p.cat === id).length;
+  const unitOf = (p) => esc(p.unit || (p.cat === "shoes-footwear" ? "pairs" : "pieces"));
+  const loadStore = () => fetch("data/store.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error("store"); return r.json(); })
+    .then((d) => { window.CATEGORIES = d.categories || []; window.PRODUCTS = d.products || []; })
+    .catch(() => {});
   const priceOf = (p, cur = S.cur) => (cur === "NGN" ? p.ngn : p.gbp);
   const wasOf = (p) => (p.was ? (S.cur === "NGN" ? p.was.ngn : p.was.gbp) : 0);
   const fmt = (v, cur = S.cur) =>
@@ -52,7 +59,7 @@
     const pw = $("#preWord"); if (pw) pw.innerHTML = WORDMARK;
     $$(".tab-ico").forEach((el) => el.insertAdjacentHTML("afterbegin", icon(el.dataset.i)));
     $('[data-act="open-menu"]').innerHTML = icon("menu");
-    $$(".logo").forEach((l) => (l.innerHTML = `${MARK}<span>${WORDMARK}<small>Lagos · London</small></span>`));
+    $$(".logo").forEach((l) => (l.innerHTML = `${MARK}${WORDMARK}`));
     $("#btnSearch").innerHTML = icon("search");
     $("#btnAccount").innerHTML = icon("user");
     $("#btnWish").insertAdjacentHTML("afterbegin", icon("heart"));
@@ -70,13 +77,13 @@
       ["Free store pickup in", "Lagos and London"],
       ["Order online,", "pick up today"],
       ["Shop in", "Naira or Pounds"],
-      ["Wholesale from", "12 pairs"],
+      ["Wholesale from", "12 pieces"],
       ["Free delivery over", "₦250,000 or £120"],
     ];
     const one = items.map(([a, b]) => `<span>${a} <b>${b}</b>${icon("sparkle", "star")}</span>`).join("");
     $("#announce .marquee-track").innerHTML = one + one;
 
-    $("#searchChips").innerHTML = `<small>Popular</small>` + ["Loafers", "LED sneakers", "Baby shoes", "Bags", "Wholesale", "Heels"].map((t) => `<button class="chip" data-act="search-chip" data-q="${t}">${t}</button>`).join("");
+    $("#searchChips").innerHTML = `<small>Popular</small>` + ["Solar", "Phones", "Wigs", "Perfume", "Kitchen", "Loafers", "Wholesale"].map((t) => `<button class="chip" data-act="search-chip" data-q="${t}">${t}</button>`).join("");
   }
 
   /* ---------- Currency ---------- */
@@ -121,7 +128,7 @@
     return out.join("");
   }
   function priceHTML(p) {
-    return `${fmt(priceOf(p))}${p.type === "Wholesale" ? " <small>per pair</small>" : ""}${p.was ? `<s>${fmt(wasOf(p))}</s>` : ""}`;
+    return `${fmt(priceOf(p))}${p.type === "Wholesale" ? " <small>each</small>" : ""}${p.was ? `<s>${fmt(wasOf(p))}</s>` : ""}`;
   }
   function card(p) {
     const wished = S.wish.includes(p.id);
@@ -135,7 +142,7 @@
         <button class="quick" data-act="quick-add" data-id="${p.id}">${icon("bag")} Quick add</button>
       </div>
       <div class="card-body">
-        <span class="card-cat">${catName(p.cat)}</span>
+        <span class="card-cat">${catShort(p.cat)}${p.audience ? " · " + esc(p.audience) : ""}</span>
         <h3 class="card-name"><a href="#product-${p.id}">${esc(p.name)}</a></h3>
         <div class="price">${priceHTML(p)}</div>
         <a class="go-btn" href="#product-${p.id}" aria-label="View ${esc(p.name)}">${icon("arrowR")}</a>
@@ -145,19 +152,29 @@
 
   /* ---------- Hero slides ---------- */
   const SLIDES = [
-    { img: "assets/img/founder.jpg", pos: "50% 16%", pill: "Chicrestempire · Premium quality",
-      t: ["Shoes and bags.", "Loafers and heels.", "Little first steps."], hv: "For the whole family.",
-      p: "Handpicked pieces, checked pair by pair and delivered across Nigeria and the UK. Retail for you, wholesale for your shop.",
-      a: ["shield", "Checked pair by pair", "Before anything ships"], b: ["globe", "Lagos and London", "Pay in Naira or Pounds"] },
-    { img: "assets/img/patent-chain-loafer.jpg", pos: "50% 55%", pill: "New season loafers",
+    { img: "assets/img/founder.jpg", pos: "50% 16%", pill: "Chicrestempire · Premium imports",
+      t: ["Solar and gadgets.", "Home and kitchen.", "Fashion and beauty.", "Hair and fragrance."], hv: "All in one empire.",
+      p: "Premium products for your home, your wardrobe and your family. Checked by hand and delivered across Nigeria and the UK. Retail for you, wholesale for your shop.",
+      a: ["shield", "Checked by hand", "Before anything ships"], b: ["globe", "Lagos and London", "Pay in Naira or Pounds"] },
+    { img: "assets/img/patent-chain-loafer.jpg", pos: "50% 55%", pill: "New season shoes",
       t: ["Polished loafers.", "Gold chain details.", "Soles that last."], hv: "Made for long days.",
       p: "Patent shine, gold chain details and lug soles made for long workdays and late dinners.",
       a: ["sparkle", "Patent Chain Loafer", "Sizes 36 to 41"], b: ["truck", "Free pickup", "Ready in 24 hours"] },
     { img: "assets/img/glow-step-sneakers.jpg", pos: "50% 50%", pill: "Kids and baby",
       t: ["Little feet.", "Big glow.", "Soft first steps."], hv: "Kids and baby, sorted.",
       p: "Light up sneakers and soft first walkers that turn every single step into an adventure.",
-      a: ["bolt", "Seven colour LED soles", "Lights up with each step"], b: ["crown", "Wholesale ready", "From 12 pairs"] },
+      a: ["bolt", "Seven colour LED soles", "Lights up with each step"], b: ["crown", "Wholesale ready", "From 12 pieces"] },
   ];
+
+  function catTile(c) {
+    const n = catCount(c.id);
+    return `<a class="ctile" href="#shop-${c.id}" style="--tint:${c.tint || "#EFE9E6"}" data-reveal data-tilt>
+      <span class="ct-ico">${icon(c.icon || "catBox")}</span>
+      <span class="ct-name">${esc(c.name)}</span>
+      <span class="ct-sub">${esc(c.label || "")}</span>
+      <span class="ct-count">${n ? n + (n > 1 ? " products" : " product") : "New stock soon"}${icon("arrowR")}</span>
+    </a>`;
+  }
 
   /* ---------- Views ---------- */
   function viewHome() {
@@ -190,7 +207,7 @@
           <div class="hero-count num"><b id="heroNum">01</b> / ${pad(SLIDES.length)}</div>
         </div>
         <div class="perks" data-reveal>
-          ${[["shop", "Free store pickup", "Lagos and London"], ["returns", "Easy returns", "Within 7 days"], ["shield", "Quality checked", "Every pair, every time"], ["headset", "Real support", "Chat with a person"]]
+          ${[["shop", "Free store pickup", "Lagos and London"], ["returns", "Easy returns", "Within 7 days"], ["shield", "Quality checked", "Every item, every time"], ["headset", "Real support", "Chat with a person"]]
             .map(([i, t, s]) => `<div class="perk"><span class="p-ico">${icon(i)}</span><span><strong>${t}</strong><small>${s}</small></span></div>`).join("")}
         </div>
       </div>
@@ -202,17 +219,7 @@
           <div><span class="eyebrow">Shop by category</span><h2 class="h-lg" data-split>Find exactly <span class="serif">what you need</span></h2></div>
           <a href="#shop" class="link-arrow">View all products ${icon("arrowR")}</a>
         </div>
-        <div class="cats">
-          ${CATEGORIES.map((c) => `
-          <a class="cat" href="#shop-${c.id}" style="--tint:${c.tint}" data-reveal data-tilt>
-            <div class="cat-copy">
-              ${icon(c.icon)}
-              <div><small>${c.label}</small><h3>${c.name}</h3></div>
-              <span class="go">Shop now ${icon("arrowR")}</span>
-            </div>
-            <div class="cat-media"><img src="${c.img}" alt="" loading="lazy" /></div>
-          </a>`).join("")}
-        </div>
+        <div class="ctiles">${CATEGORIES.map(catTile).join("")}</div>
       </div>
     </section>
 
@@ -220,10 +227,10 @@
       ${aurora()}
       <div class="wrap statement-in">
         <span class="eyebrow">How it works</span>
-        <h2 class="h-xl" data-fill>Choose a pair you love. <span class="serif">We handle the rest.</span></h2>
-        <p data-fill>Every pair is checked by hand, packed with care and delivered to your door in Nigeria or the UK. No guesswork and no stress, just shoes that arrive ready to wear.</p>
+        <h2 class="h-xl" data-fill>Choose what you love. <span class="serif">We handle the rest.</span></h2>
+        <p data-fill>Every item is checked by hand, packed with care and delivered to your door in Nigeria or the UK. No guesswork and no stress, just good things that arrive ready to use.</p>
         <div class="statement-steps">
-          ${[["search", "Pick your pair", "Browse by size, style or budget"], ["shield", "We check it by hand", "Stitching, soles and sizing"], ["truck", "Delivered or collected", "Lagos, London or your door"]].map(([i, t, s]) => `<div class="st-step" data-reveal><span class="st-ico">${icon(i)}</span><strong>${t}</strong><small>${s}</small></div>`).join("")}
+          ${[["search", "Pick what you love", "Browse 16 categories"], ["shield", "We check it by hand", "Quality checked before it ships"], ["truck", "Delivered or collected", "Lagos, London or your door"]].map(([i, t, s]) => `<div class="st-step" data-reveal><span class="st-ico">${icon(i)}</span><strong>${t}</strong><small>${s}</small></div>`).join("")}
         </div>
       </div>
     </section>
@@ -239,7 +246,7 @@
     </section>
 
     <div class="band" aria-hidden="true"><div class="marquee"><div class="marquee-track">
-      ${(() => { const one = ["Checked pair by pair", '<span class="serif">Lagos</span>', "Retail and wholesale", '<span class="serif">London</span>', "Shoes for the whole family"].map((t) => `<span>${t}${icon("sparkle", "star")}</span>`).join(""); return one + one; })()}
+      ${(() => { const one = ["Checked by hand", '<span class="serif">Lagos</span>', "Retail and wholesale", '<span class="serif">London</span>', "Solar to skincare"].map((t) => `<span>${t}${icon("sparkle", "star")}</span>`).join(""); return one + one; })()}
     </div></div></div>
 
     <section class="section">
@@ -276,10 +283,10 @@
           <div class="promo-copy">
             <span class="eyebrow">Wholesale with Chicrestempire</span>
             <h2 class="h-lg" data-split>Stock your shop with <span class="serif">pieces that sell</span></h2>
-            <p>Boutique owners and resellers get direct prices on kids, baby and women's shoes. Mixed sizes in every carton, each pair boxed and ready for your shelf.</p>
+            <p>Shop owners and resellers get direct prices on solar, electronics, fashion, beauty and more. Packed in cartons and ready for your shelf.</p>
             <ul class="promo-list">
-              <li>${icon("check")} Orders start from 12 pairs</li>
-              <li>${icon("check")} Mixed sizes in every carton</li>
+              <li>${icon("check")} Bulk prices from 12 pieces</li>
+              <li>${icon("check")} Mixed styles and sizes per carton</li>
               <li>${icon("check")} Preorders ship within 10 days</li>
             </ul>
             <div class="slide-ctas">
@@ -361,7 +368,7 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a>${icon("chevR")}<a href="#shop">Shop</a>${title !== "All products" ? `${icon("chevR")}<b>${title}</b>` : ""}</nav>
       <div class="shop-top">
-        <div style="display:grid;gap:10px"><span class="eyebrow">Collection view</span><h1 data-split>${title}</h1></div>
+        ${F.cat !== "all" ? (() => { const c = catOf(F.cat); return `<div class="cat-banner" style="--tint:${c.tint || "#EFE9E6"}"><span class="ct-ico">${icon(c.icon || "catBox")}</span><div><span class="eyebrow">Category</span><h1 data-split>${esc(c.name)}</h1><p class="muted">${esc(c.label || "")}</p></div></div>`; })() : `<div style="display:grid;gap:10px"><span class="eyebrow">Collection view</span><h1 data-split>${title}</h1></div>`}
         <div class="shop-tools">
           <button class="btn-filter" data-act="open-filters">${icon("filter")} Filters and sort <span class="cnt" id="fCnt" ${activeFilters() ? "" : "hidden"}>${activeFilters()}</span></button>
           <label class="select"><span class="sr" hidden>Sort by</span>
@@ -373,7 +380,7 @@
       </div>
       <div class="cat-chips" role="tablist">
         <a class="chip ${F.cat === "all" && F.type === "all" ? "on" : ""}" href="#shop">All</a>
-        ${CATEGORIES.map((c) => `<a class="chip ${F.cat === c.id ? "on" : ""}" href="#shop-${c.id}">${c.name}</a>`).join("")}
+        ${CATEGORIES.map((c) => `<a class="chip ${F.cat === c.id ? "on" : ""}" href="#shop-${c.id}">${esc(c.short || c.name)}</a>`).join("")}
         <a class="chip ${F.type === "Wholesale" && F.cat === "all" ? "on" : ""}" href="#shop-wholesale">${icon("crown")} Wholesale</a>
       </div>
       <p class="showing" id="showing"></p>
@@ -385,7 +392,9 @@
     const list = filtered();
     const grid = $("#shopGrid"); if (!grid) return;
     const shown = list.slice(0, F.shown);
-    grid.innerHTML = shown.length ? shown.map(card).join("") :
+    const emptyCat = F.cat !== "all" && !catCount(F.cat);
+    grid.innerHTML = shown.length ? shown.map(card).join("") : emptyCat ?
+      `<div class="empty" style="grid-column:1/-1"><span class="e-ico">${icon((catOf(F.cat) || {}).icon || "catBox")}</span><h3>New stock is on its way</h3><p>We are restocking ${catName(F.cat)}. Tell us what you are looking for and we will source it for you.</p><a class="btn btn-sm" href="${waLink("Hello Chicrestempire, I am looking for something in " + (catOf(F.cat) || {}).name + ".")}" target="_blank" rel="noopener">${icon("whatsapp")} Ask on WhatsApp</a></div>` :
       `<div class="empty" style="grid-column:1/-1"><span class="e-ico">${icon("search")}</span><h3>Nothing matches those filters</h3><p>Try a different category or clear the filters to see everything.</p><button class="btn btn-sm" data-act="clear-filters">Clear filters</button></div>`;
     $("#showing").innerHTML = `Showing <b>${shown.length}</b> of <b>${list.length}</b> products`;
     const lm = $("#loadmore");
@@ -401,7 +410,7 @@
       <div class="d-head"><h3>Filters and sort</h3><button class="icon-btn" data-act="close-all" aria-label="Close">${icon("close")}</button></div>
       <div class="d-body" data-lenis-prevent>
         <div class="f-group"><h4>Category</h4><div class="f-chips">
-          ${[["all", "All"], ...CATEGORIES.map((c) => [c.id, c.name])].map(([v, t]) => `<button class="chip ${F.cat === v ? "on" : ""}" data-act="f" data-k="cat" data-v="${v}">${t}</button>`).join("")}
+          ${[["all", "All"], ...CATEGORIES.map((c) => [c.id, esc(c.short || c.name)])].map(([v, t]) => `<button class="chip ${F.cat === v ? "on" : ""}" data-act="f" data-k="cat" data-v="${v}">${t}</button>`).join("")}
         </div></div>
         <div class="f-group"><h4>Availability</h4><div class="f-chips">
           ${[["all", "All"], ["available", "Available now"], ["preorder", "Preorder"]].map(([v, t]) => `<button class="chip ${F.avail === v ? "on" : ""}" data-act="f" data-k="avail" data-v="${v}">${t}</button>`).join("")}
@@ -451,12 +460,12 @@
           <h1 data-split>${esc(p.name)}</h1>
           <div class="badges-row">${badges(p, false)}${p.note ? `<span class="b b-note" style="box-shadow:inset 0 0 0 1px var(--line)">${esc(p.note)}</span>` : ""}</div>
           <div class="rating">${stars(avg)} <span class="num">${reviews.length ? `${avg.toFixed(1)} from ${reviews.length} review${reviews.length > 1 ? "s" : ""}` : "No reviews yet"}</span></div>
-          <div class="big-price">${fmt(priceOf(p))}${p.type === "Wholesale" ? " <small>per pair</small>" : ""}${p.was ? `<s>${fmt(wasOf(p))}</s>` : ""}</div>
+          <div class="big-price">${fmt(priceOf(p))}${p.type === "Wholesale" ? " <small>each</small>" : ""}${p.was ? `<s>${fmt(wasOf(p))}</s>` : ""}</div>
           <div class="alt-price">${other} when you shop in ${S.cur === "NGN" ? "Pounds" : "Naira"}</div>
           <p class="desc">${esc(p.desc)}</p>
           ${p.sizes.length > 1 ? `
           <div style="display:grid;gap:12px">
-            <div class="opt-label">Size (EU) <span id="sizeNote">Select a size</span></div>
+            <div class="opt-label">${esc(p.optionLabel || (p.sizes.every((s) => /^\d/.test(s)) ? "Size (EU)" : "Option"))} <span id="sizeNote">Choose one</span></div>
             <div class="sizes" id="sizes">${p.sizes.map((s) => `<button class="size" data-act="size" data-s="${s}">${s}</button>`).join("")}</div>
           </div>` : ""}
           <div style="display:grid;gap:12px">
@@ -464,7 +473,7 @@
             <div class="qty-row">
               <div class="qty lg"><button data-act="pd-qty" data-d="-1" aria-label="Decrease">${icon("minus")}</button><input id="pdQty" class="num" type="number" inputmode="numeric" min="${p.min}" value="${p.min}" aria-label="Quantity" /><button data-act="pd-qty" data-d="1" aria-label="Increase">${icon("plus")}</button></div>
               <div class="stock-notes">
-                ${p.min > 1 ? `<span>${icon("box")} Minimum order: ${p.min} pairs</span>` : ""}
+                ${p.min > 1 ? `<span>${icon("box")} Minimum order: ${p.min} ${unitOf(p)}</span>` : ""}
                 <span class="${p.stock < 10 ? "low" : ""}">${icon("check")} ${p.stock < 10 ? `Only ${p.stock} left` : `${p.stock} in stock`}</span>
               </div>
             </div>
@@ -678,7 +687,7 @@
     const steps = [
       ["check", "Order placed", placed.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), true],
       ["whatsapp", "Confirmed on WhatsApp", "Our team will message you shortly", false],
-      ["box", "Packed and checked", "Every pair inspected before it leaves", false],
+      ["box", "Packed and checked", "Every item inspected before it leaves", false],
       [o.pickup ? "shop" : "truck", o.pickup ? "Ready for pickup" : "On its way", o.delivery, false],
     ];
     return `<div class="timeline">${steps.map(([i, t, s, d]) => `<div class="tl ${d ? "done" : ""}"><span class="dot">${icon(i)}</span><span><strong>${t}</strong><small>${esc(s)}</small></span></div>`).join("")}</div>`;
@@ -771,21 +780,21 @@
       <div class="about-hero">
         <div class="copy">
           <span class="eyebrow">About Chicrestempire</span>
-          <h1 class="h-xl" data-split>More than just <span class="serif">a shoe store.</span></h1>
-          <p class="lede">Chicrestempire was born from a simple promise. Everyone deserves premium quality shoes and bags at honest prices. Every piece is sourced directly, inspected personally and delivered reliably to homes and shops in Nigeria and the UK.</p>
+          <h1 class="h-xl" data-split>More than just <span class="serif">a store.</span></h1>
+          <p class="lede">Chicrestempire was born from a simple promise. Everyone deserves premium quality products for the home, the wardrobe and the family at honest prices. Every piece is sourced directly, inspected personally and delivered reliably to homes and shops in Nigeria and the UK.</p>
           <div class="chips-row"><span>${icon("pin")} Lagos, Nigeria</span><span>${icon("pin")} London, UK</span><span>${icon("truck")} Nationwide delivery</span></div>
           <div class="slide-ctas"><a href="#shop" class="btn magnetic">Explore collection ${icon("arrowUR")}</a><a href="#contact" class="btn btn-ghost">Contact our team</a></div>
         </div>
         <div class="about-collage">
           <figure data-reveal><img src="assets/img/founder.jpg" alt="The founder of Chicrestempire at home" data-parallax /></figure>
           <figure data-reveal><img src="assets/img/chester-loafer.jpg" alt="Checking a loafer before it ships" data-parallax /></figure>
-          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="var(--saffron)"/><text><textPath href="#circ">Checked pair by pair · Lagos · London ·</textPath></text><g transform="translate(40 40) scale(1)" style="color:var(--deep)">${MARK.replace('class="mark"', 'width="40" height="40"')}</g></svg>
+          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="var(--saffron)"/><text><textPath href="#circ">Checked by hand · Lagos · London · Since day one ·</textPath></text><g transform="translate(40 40) scale(1)" style="color:var(--deep)">${MARK.replace('class="mark"', 'width="40" height="40"')}</g></svg>
         </div>
       </div>
     </div>
     <section class="section" style="background:var(--paper)">
       <div class="wrap">
-        <p class="quote" data-fill>If we would not wear it or put it on our own children, it does not go on the shelf.</p>
+        <p class="quote" data-fill>If we would not use it in our own home, it does not go on the shelf.</p>
         <div class="quote-by"><img src="assets/img/founder.jpg" alt="" /> The Chicrestempire promise</div>
       </div>
     </section>
@@ -794,13 +803,13 @@
         <div class="sec-head"><div><span class="eyebrow">How we work</span><h2 class="h-lg" data-split>Three things we <span class="serif">never skip</span></h2></div></div>
         <div class="values">
           ${[["sparkle", "Sourced with care", "We buy directly from makers we know and visit, so quality is clear before a single pair is ordered."],
-             ["shield", "Checked pair by pair", "Stitching, soles, sizing and boxes are inspected by hand. Anything less than right stays behind."],
+             ["shield", "Checked by hand", "Finish, function, sizing and packaging are inspected by hand. Anything less than right stays behind."],
              ["gift", "Delivered with love", "Packed neatly, tracked properly and confirmed on WhatsApp, whether you are in Lagos or London."]]
             .map(([i, t, d]) => `<div class="value" data-reveal><span class="v-ico">${icon(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}
         </div>
       </div>
     </section>
-    <section class="section-tight" style="padding-top:0"><div class="wrap"><div class="cta" data-clip>${aurora()}<span class="eyebrow">Ready when you are</span><h2 class="h-lg" data-split>Find your next <span class="serif">favourite pair</span></h2><a href="#shop" class="btn btn-saffron magnetic">Shop the collection ${icon("arrowUR")}</a></div></div></section>`;
+    <section class="section-tight" style="padding-top:0"><div class="wrap"><div class="cta" data-clip>${aurora()}<span class="eyebrow">Ready when you are</span><h2 class="h-lg" data-split>Find your next <span class="serif">favourite thing</span></h2><a href="#shop" class="btn btn-saffron magnetic">Shop the collection ${icon("arrowUR")}</a></div></div></section>`;
   }
 
   /* Contact */
@@ -848,7 +857,7 @@
             ${[["How long does delivery take?", "Lagos orders arrive in 1 to 2 working days and the rest of Nigeria in 3 to 5. In the UK, Tracked 48 takes 2 to 3 working days and express arrives the next working day."],
                ["Can I pay in Pounds?", "Yes. Switch the currency at the top of the page. Pound orders are delivered within the UK and Naira orders within Nigeria."],
                ["What does preorder mean?", "Preorder pieces are reserved for you and arrive within 7 to 10 days. We message you on WhatsApp as soon as yours lands."],
-               ["Do you sell wholesale?", "We do. Wholesale starts from 12 pairs with mixed sizes in each carton. Visit the wholesale section or message us for bulk prices."]]
+               ["Do you sell wholesale?", "We do. Wholesale starts from 12 pieces with mixed styles in each carton. Visit the wholesale section or message us for bulk prices."]]
               .map(([q, a]) => `<details><summary>${q}${icon("plus")}</summary><p>${a}</p></details>`).join("")}
           </div>
         </div>
@@ -873,14 +882,14 @@
       <div class="wrap">
         <div class="foot">
           <div class="foot-about">
-            <a href="#home" class="logo">${MARK}<span>${WORDMARK}<small style="color:var(--on-deep-mute)">Lagos · London</small></span></a>
-            <p>Premium shoes and bags for less. Handpicked in person and delivered across Nigeria and the UK.</p>
+            <a href="#home" class="logo">${MARK}${WORDMARK}</a>
+            <p>Premium imports for less. Solar, electronics, home, fashion and beauty, handpicked and delivered across Nigeria and the UK.</p>
             <div class="socials">
               <a href="#" aria-label="Instagram">${icon("instagram")}</a><a href="#" aria-label="Facebook">${icon("facebook")}</a><a href="#" aria-label="TikTok">${icon("tiktok")}</a><a href="#" aria-label="X">${icon("xsocial")}</a>
             </div>
             <div class="contact-lines"><span>${icon("phone")} <span class="num">${BRAND.phoneNG}</span></span><span>${icon("phone")} <span class="num">${BRAND.phoneUK}</span></span><span>${icon("mail")} ${BRAND.email}</span></div>
           </div>
-          ${[["Shop", [["#shop-women", "Women"], ["#shop-men", "Men"], ["#shop-kids", "Kids"], ["#shop-baby", "Baby"], ["#shop-bags", "Bags"], ["#shop-wholesale", "Wholesale"]]],
+          ${[["Shop", [["#shop-solar", "Solar"], ["#shop-electronics-gadgets", "Electronics"], ["#shop-home-furniture-appliances", "Home and appliances"], ["#shop-womens-clothing", "Women’s clothing"], ["#shop-shoes-footwear", "Shoes"], ["#shop-hair-wigs", "Hair and wigs"], ["#shop-wholesale", "Wholesale"]]],
              ["Customer care", [["#track", "Track your order"], ["#contact", "Delivery and pickup"], ["#contact", "Returns"], ["#contact", "FAQs"], ["#account", "My account"]]],
              ["Company", [["#about", "Our story"], ["#contact", "Contact us"], ["#wishlist", "Wishlist"], ["#shop", "All products"]]]]
             .map(([h, links]) => `<div class="fcol"><h4 data-act="fcol">${h}${icon("chevD")}</h4><ul><div>${links.map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join("")}</div></ul></div>`).join("")}
@@ -890,14 +899,29 @@
     </section>`;
   }
 
+  /* Mega menu (desktop) */
+  function renderMega() {
+    const m = $("#mega"); if (!m) return;
+    m.innerHTML = `<div class="mega-in">
+      <div class="mega-grid">${CATEGORIES.map((c) => `<a href="#shop-${c.id}" class="mega-item" style="--tint:${c.tint || "#EFE9E6"}"><span class="mi-ico">${icon(c.icon || "catBox")}</span><span><strong>${esc(c.name)}</strong><small>${catCount(c.id) ? catCount(c.id) + " products" : "New stock soon"}</small></span></a>`).join("")}</div>
+      <div class="mega-side"><span class="eyebrow">Buying in bulk?</span><strong>Wholesale prices from 12 pieces</strong><a href="#shop-wholesale" class="btn btn-sm">See wholesale ${icon("arrowR")}</a></div>
+    </div>`;
+  }
+  function toggleMega(force) {
+    const m = $("#mega"), b = $(".nav-mega"); if (!m) return;
+    const open = force ?? m.hidden;
+    m.hidden = !open; b && b.setAttribute("aria-expanded", open);
+    if (open && anim) { G.fromTo(m, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: .45, ease: "expo.out" }); G.from($$(".mega-item", m), { opacity: 0, y: 10, stagger: .015, duration: .4, ease: "expo.out", clearProps: "all" }); }
+  }
+
   /* Menu */
   function renderMenu() {
     $("#menu").innerHTML = `
-      <div class="d-head"><a href="#home" class="logo" data-act="close-all">${MARK}<span>${WORDMARK}</span></a><button class="icon-btn" data-act="close-all" aria-label="Close menu">${icon("close")}</button></div>
+      <div class="d-head"><a href="#home" class="logo" data-act="close-all">${MARK}${WORDMARK}</a><button class="icon-btn" data-act="close-all" aria-label="Close menu">${icon("close")}</button></div>
       <div class="d-body" data-lenis-prevent>
         <nav class="menu-links">
           <a href="#shop" data-act="close-all"><span class="m-ico">${icon("shop")}</span>Shop all${icon("arrowR", "ico-arrow")}</a>
-          ${CATEGORIES.map((c) => `<a href="#shop-${c.id}" data-act="close-all"><span class="m-ico" style="background:${c.tint}">${icon(c.icon)}</span>${c.name}${icon("arrowR", "ico-arrow")}</a>`).join("")}
+          ${CATEGORIES.map((c) => `<a href="#shop-${c.id}" data-act="close-all"><span class="m-ico" style="background:${c.tint}">${icon(c.icon || "catBox")}</span>${esc(c.name)}${icon("arrowR", "ico-arrow")}</a>`).join("")}
           <a href="#shop-wholesale" data-act="close-all"><span class="m-ico" style="background:var(--deep);color:var(--saffron)">${icon("crown")}</span>Wholesale${icon("arrowR", "ico-arrow")}</a>
         </nav>
         <div class="menu-cur"><span>Currency</span><div class="currency" id="menuCur"></div></div>
@@ -1002,7 +1026,7 @@
   const QUICK = [
     ["Track my order", 'You can follow every step on our <a href="#track">tracking page</a>. Your order number starts with CE.'],
     ["Delivery to the UK", "Switch the currency to Pounds at the top of the page and we deliver anywhere in the UK. Tracked 48 is £4.95 and pickup in Peckham is free."],
-    ["Wholesale prices", 'Wholesale starts from 12 pairs with mixed sizes in each carton. <a href="#shop-wholesale">See all wholesale items</a>.'],
+    ["Wholesale prices", 'Wholesale starts from 12 pieces with mixed styles in each carton. <a href="#shop-wholesale">See all wholesale items</a>.'],
     ["Size help", "Our women's shoes follow EU sizing. Between sizes? Go one up for loafers and keep your usual size for heels."],
     ["Talk to a person", `Of course. <a href="${waLink()}" target="_blank" rel="noopener">Message us on WhatsApp</a> and a member of the team will reply directly.`],
   ];
@@ -1061,7 +1085,7 @@
   function titleFor(r) {
     const base = "Chicrestempire";
     if (r.name === "product" && P(r.param)) return `${P(r.param).name} | ${base}`;
-    const map = { home: "Chicrestempire | Shoes, Bags and Little Steps", shop: "Shop | Chicrestempire", cart: "Cart | Chicrestempire", checkout: "Checkout | Chicrestempire", wishlist: "Wishlist | Chicrestempire", account: "Account | Chicrestempire", about: "Our Story | Chicrestempire", contact: "Contact | Chicrestempire", track: "Track Order | Chicrestempire", order: "Order Confirmed | Chicrestempire" };
+    const map = { home: "Chicrestempire | Premium Imports for Home, Style and Family", shop: "Shop | Chicrestempire", cart: "Cart | Chicrestempire", checkout: "Checkout | Chicrestempire", wishlist: "Wishlist | Chicrestempire", account: "Account | Chicrestempire", about: "Our Story | Chicrestempire", contact: "Contact | Chicrestempire", track: "Track Order | Chicrestempire", order: "Order Confirmed | Chicrestempire" };
     return map[r.name] || base;
   }
   function setActive(r) {
@@ -1075,7 +1099,7 @@
   }
   let firstNav = true;
   function navigate() {
-    closeAll(true);
+    closeAll(true); toggleMega(false);
     const r = parse();
     if (firstNav || !anim) { firstNav = false; render(); return; }
     const c = $("#curtain");
@@ -1282,12 +1306,15 @@
 
   /* ---------- Events ---------- */
   document.addEventListener("click", (e) => {
+    const mg = $("#mega");
+    if (mg && !mg.hidden && !e.target.closest("#mega, .nav-mega")) toggleMega(false);
     const t = e.target.closest("[data-act]");
     if (!t) return;
     const a = t.dataset.act;
     const id = t.dataset.id;
     switch (a) {
       case "open-menu": openLayer("menu"); break;
+      case "mega": toggleMega(); break;
       case "open-cart": e.preventDefault(); renderCart(); openLayer("cartDrawer"); break;
       case "open-search": openLayer("search"); break;
       case "open-filters": renderFilters(); openLayer("filterDrawer"); break;
@@ -1317,11 +1344,11 @@
       case "clear-filters": F.avail = "all"; F.type = "all"; F.max = null; F.cat = "all"; F.sort = "popular"; if ($("#sortSel")) $("#sortSel").value = "popular"; renderFilters(); paintShopGrid(true); syncChips(); break;
       case "load-more": F.shown += 12; paintShopGrid(false); break;
       case "thumb": { $$(".g-thumbs button").forEach((b) => b.classList.toggle("on", b === t)); const im = $("#gImg"); if (anim) G.fromTo(im, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: .7, ease: "expo.out" }); im.src = t.dataset.src; break; }
-      case "size": PD.size = t.dataset.s; $$("#sizes .size").forEach((b) => b.classList.toggle("on", b === t)); $("#sizeNote").textContent = "EU " + PD.size + " selected"; break;
+      case "size": PD.size = t.dataset.s; $$("#sizes .size").forEach((b) => b.classList.toggle("on", b === t)); $("#sizeNote").textContent = PD.size + " selected"; break;
       case "pd-qty": { const p = P(route.param); const inp = $("#pdQty"); inp.value = Math.max(p.min, (+inp.value || p.min) + +t.dataset.d); break; }
       case "pd-add": case "pd-buy": {
         const p = P(id);
-        if (!PD.size) { $$("#sizes .size").forEach((b) => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }); $("#sizeNote").textContent = "Please choose a size"; $("#sizeNote").style.color = "var(--coral)"; return; }
+        if (!PD.size) { $$("#sizes .size").forEach((b) => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }); $("#sizeNote").textContent = "Please choose an option"; $("#sizeNote").style.color = "var(--coral)"; return; }
         const q = Math.max(p.min, +$("#pdQty").value || p.min);
         addToCart(id, PD.size, q, a === "pd-add" ? $("#gImg") : null, a === "pd-buy");
         if (a === "pd-buy") setTimeout(() => (location.hash = "checkout"), 150);
@@ -1437,6 +1464,7 @@
     paintStatic();
     renderCurrency($("#currency"));
     renderMenu();
+    renderMega();
     renderFooter();
     renderCart();
     updateCounts();
@@ -1467,5 +1495,6 @@
       .add(done, "-=.6")
       .from(".header-in", { y: -20, opacity: 0, duration: .8, ease: "expo.out", clearProps: "transform,opacity" }, "-=.5");
   }
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
+  const start = () => loadStore().then(boot);
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
 })();

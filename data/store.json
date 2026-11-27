@@ -1,0 +1,677 @@
+{
+  "categories": [
+    {
+      "id": "solar",
+      "name": "Solar",
+      "short": "Solar",
+      "label": "Power that stays on",
+      "icon": "catSolar",
+      "tint": "#FCE7D6"
+    },
+    {
+      "id": "home-furniture-appliances",
+      "name": "Home Furniture & Appliances",
+      "short": "Home",
+      "label": "TVs, fridges, sofas and beds",
+      "icon": "catSofa",
+      "tint": "#EFE4F2"
+    },
+    {
+      "id": "cookware-kitchenware",
+      "name": "Cookware & Kitchenware",
+      "short": "Kitchen",
+      "label": "Pots, cookers and plates",
+      "icon": "catPot",
+      "tint": "#FBE3DC"
+    },
+    {
+      "id": "electronics-gadgets",
+      "name": "Electronics & Gadgets",
+      "short": "Electronics",
+      "label": "Phones, laptops and power banks",
+      "icon": "catPhone",
+      "tint": "#E4E6F6"
+    },
+    {
+      "id": "womens-clothing",
+      "name": "Women’s Clothing",
+      "short": "Women",
+      "label": "Dresses, sets and everyday wear",
+      "icon": "catDress",
+      "tint": "#F8DDE4"
+    },
+    {
+      "id": "mens-clothing",
+      "name": "Men’s Clothing",
+      "short": "Men",
+      "label": "Shirts, trousers and native wear",
+      "icon": "catShirt",
+      "tint": "#E6E9EE"
+    },
+    {
+      "id": "childrens-clothing",
+      "name": "Children’s Clothing",
+      "short": "Children",
+      "label": "Playwear and occasion outfits",
+      "icon": "catRomper",
+      "tint": "#E2F0EC"
+    },
+    {
+      "id": "shoes-footwear",
+      "name": "Shoes & Footwear",
+      "short": "Shoes",
+      "label": "Loafers, heels, sneakers and first walkers",
+      "icon": "catHeel",
+      "tint": "#F7DDD3",
+      "img": "assets/img/patent-chain-loafer.jpg"
+    },
+    {
+      "id": "bags-luggage",
+      "name": "Bags & Luggage",
+      "short": "Bags",
+      "label": "Handbags, totes and travel cases",
+      "icon": "catBag",
+      "tint": "#F9DCD5",
+      "img": "assets/img/stock/1584917865442-de89df76afd3.jpg"
+    },
+    {
+      "id": "perfumes-fragrances",
+      "name": "Perfumes & Fragrances",
+      "short": "Perfume",
+      "label": "Signature scents and oils",
+      "icon": "catPerfume",
+      "tint": "#F4E3EE"
+    },
+    {
+      "id": "skincare-beauty",
+      "name": "Skincare & Beauty",
+      "short": "Beauty",
+      "label": "Glow, care and makeup",
+      "icon": "catJar",
+      "tint": "#FBE8DF"
+    },
+    {
+      "id": "hair-wigs",
+      "name": "Hair & Wigs",
+      "short": "Hair",
+      "label": "Wigs, bundles and hair care",
+      "icon": "catWig",
+      "tint": "#EDE1DA"
+    },
+    {
+      "id": "health-wellness",
+      "name": "Health & Wellness",
+      "short": "Wellness",
+      "label": "Vitamins and supplements",
+      "icon": "catPill",
+      "tint": "#E3F1E4"
+    },
+    {
+      "id": "jewellery-accessories",
+      "name": "Jewellery & Fashion Accessories",
+      "short": "Jewellery",
+      "label": "Rings, watches and accessories",
+      "icon": "catRing",
+      "tint": "#F6ECD6"
+    },
+    {
+      "id": "toys-childrens-accessories",
+      "name": "Toys & Children’s Accessories",
+      "short": "Toys",
+      "label": "Toys, school bags and baby gear",
+      "icon": "catBear",
+      "tint": "#E4ECF8"
+    },
+    {
+      "id": "general-merchandise",
+      "name": "General Merchandise",
+      "short": "General",
+      "label": "Everything else worth having",
+      "icon": "catBox",
+      "tint": "#ECEAE6"
+    }
+  ],
+  "products": [
+    {
+      "id": "patent-chain-loafer",
+      "name": "Patent Chain Loafer",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "featured": true,
+      "isNew": true,
+      "ngn": 145000,
+      "gbp": 79,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "stock": 24,
+      "min": 1,
+      "images": [
+        "assets/img/patent-chain-loafer.jpg"
+      ],
+      "desc": "Mirror shine patent leather with a gold chain bar across the vamp. A chunky rubber sole keeps you steady from the office to dinner, and the soft lining means no breaking in.",
+      "details": [
+        "Patent leather upper",
+        "Gold tone chain bar",
+        "Cushioned leather insole",
+        "Grippy rubber sole"
+      ],
+      "audience": "Women"
+    },
+    {
+      "id": "chester-lug-loafer",
+      "name": "Chester Lug Sole Loafer",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "featured": true,
+      "ngn": 285000,
+      "gbp": 159,
+      "was": {
+        "ngn": 340000,
+        "gbp": 189
+      },
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "stock": 9,
+      "min": 1,
+      "images": [
+        "assets/img/chester-loafer.jpg"
+      ],
+      "desc": "Made in Brazil. Smooth black leather on a deep lug sole that adds height without the wobble. The kind of loafer that works with a tailored trouser or a short dress.",
+      "details": [
+        "Made in Brazil",
+        "Full leather upper",
+        "Deep lug rubber sole",
+        "True to size"
+      ],
+      "audience": "Women"
+    },
+    {
+      "id": "glow-step-sneakers",
+      "name": "Glow Step LED Sneakers",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "featured": true,
+      "isNew": true,
+      "ngn": 38500,
+      "gbp": 22,
+      "sizes": [
+        "24",
+        "26",
+        "28",
+        "30",
+        "32",
+        "34"
+      ],
+      "stock": 40,
+      "min": 1,
+      "images": [
+        "assets/img/glow-step-sneakers.jpg"
+      ],
+      "desc": "Every step lights up in seven colours. A hook and loop strap with real laces makes them easy for little hands, and the soft sole is kind on growing feet.",
+      "details": [
+        "Seven colour LED sole",
+        "Hook and loop strap",
+        "Wipe clean upper",
+        "Lights switch on with each step"
+      ],
+      "audience": "Kids"
+    },
+    {
+      "id": "glow-step-wholesale",
+      "name": "Glow Step LED Sneakers Wholesale",
+      "cat": "shoes-footwear",
+      "type": "Wholesale",
+      "status": "preorder",
+      "note": "Ships within 10 days",
+      "ngn": 31000,
+      "gbp": 17.5,
+      "sizes": [
+        "Mixed sizes"
+      ],
+      "stock": 600,
+      "min": 12,
+      "images": [
+        "assets/img/glow-step-sneakers.jpg"
+      ],
+      "desc": "For boutiques and resellers. Each carton comes with a mix of sizes from 24 to 34, packed in individual boxes and ready to sell.",
+      "details": [
+        "Minimum order of 12 pairs",
+        "Mixed sizes per carton",
+        "Individually boxed",
+        "Price is per pair"
+      ],
+      "audience": "Kids"
+    },
+    {
+      "id": "teddy-first-walkers",
+      "name": "Teddy Fleece First Walkers",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "featured": true,
+      "isNew": true,
+      "ngn": 24000,
+      "gbp": 14,
+      "sizes": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ],
+      "stock": 32,
+      "min": 1,
+      "images": [
+        "assets/img/teddy-walkers-1.jpg",
+        "assets/img/teddy-walkers-2.jpg"
+      ],
+      "desc": "Warm fleece lining, a wide toe box and a bendy rubber sole that lets tiny feet feel the floor. The little teddy patch is the part everyone notices.",
+      "details": [
+        "Soft fleece lining",
+        "Flexible non slip sole",
+        "Wide hook and loop opening",
+        "Comes boxed"
+      ],
+      "audience": "Baby"
+    },
+    {
+      "id": "teddy-walkers-wholesale",
+      "name": "Teddy First Walkers Wholesale",
+      "cat": "shoes-footwear",
+      "type": "Wholesale",
+      "status": "preorder",
+      "note": "Ships within 10 days",
+      "ngn": 19500,
+      "gbp": 11,
+      "sizes": [
+        "Mixed sizes"
+      ],
+      "stock": 480,
+      "min": 12,
+      "images": [
+        "assets/img/teddy-walkers-2.jpg",
+        "assets/img/teddy-walkers-1.jpg"
+      ],
+      "desc": "Our best loved baby shoe in reseller quantities. Mixed sizes from 15 to 20 in every carton, each pair in its own branded box.",
+      "details": [
+        "Minimum order of 12 pairs",
+        "Mixed sizes per carton",
+        "Individually boxed",
+        "Price is per pair"
+      ],
+      "audience": "Baby"
+    },
+    {
+      "id": "bloom-print-stilettos",
+      "name": "Bloom Print Stilettos",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "preorder",
+      "note": "Arrives within 7 days",
+      "featured": true,
+      "ngn": 96000,
+      "gbp": 52,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "stock": 15,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1543163521-1bf539c55dd2.jpg"
+      ],
+      "desc": "A pointed stiletto wrapped in a bold tropical print. Made for weddings, owambes and the moments you want the shoes to start the conversation.",
+      "details": [
+        "Printed satin upper",
+        "Pointed toe",
+        "10cm heel",
+        "Padded footbed"
+      ],
+      "audience": "Women"
+    },
+    {
+      "id": "midnight-suede-pumps",
+      "name": "Midnight Suede Pumps",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "ngn": 82000,
+      "gbp": 45,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "stock": 18,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1515347619252-60a4bf4fff4f.jpg"
+      ],
+      "desc": "Deep navy suede on a gold block heel. Smart enough for work, soft enough to wear all day.",
+      "details": [
+        "Suede upper",
+        "Gold tone block heel",
+        "Almond toe",
+        "Leather lining"
+      ],
+      "audience": "Women"
+    },
+    {
+      "id": "blush-bow-heels",
+      "name": "Blush Bow Heels",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "isNew": true,
+      "ngn": 89500,
+      "gbp": 48,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "stock": 12,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1590099033615-be195f8d575c.jpg"
+      ],
+      "desc": "Barely there straps in a soft nude with a sculpted bow at the ankle. Pairs with everything in your wardrobe.",
+      "details": [
+        "Faux leather straps",
+        "Bow ankle detail",
+        "Buckle fastening",
+        "9cm heel"
+      ],
+      "audience": "Women"
+    },
+    {
+      "id": "merlot-cross-sandal",
+      "name": "Merlot Cross Strap Sandal",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "preorder",
+      "note": "Arrives within 7 days",
+      "ngn": 74000,
+      "gbp": 39,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "stock": 20,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1562273138-f46be4ebdf33.jpg"
+      ],
+      "desc": "Wine coloured leather straps on a light flatform sole. Easy height for long days out.",
+      "details": [
+        "Leather straps",
+        "Lightweight flatform",
+        "Adjustable slingback",
+        "Cushioned footbed"
+      ],
+      "audience": "Women"
+    },
+    {
+      "id": "ruby-top-handle-bag",
+      "name": "Ruby Top Handle Bag",
+      "cat": "bags-luggage",
+      "type": "Retail",
+      "status": "available",
+      "featured": true,
+      "ngn": 158000,
+      "gbp": 85,
+      "sizes": [
+        "One size"
+      ],
+      "stock": 7,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1584917865442-de89df76afd3.jpg"
+      ],
+      "desc": "Structured, glossy and the exact red that lifts a neutral outfit. Comes with a detachable shoulder strap.",
+      "details": [
+        "Structured body",
+        "Silver tone push lock",
+        "Detachable strap",
+        "Dust bag included"
+      ]
+    },
+    {
+      "id": "garden-print-satchel",
+      "name": "Garden Print Satchel",
+      "cat": "bags-luggage",
+      "type": "Retail",
+      "status": "preorder",
+      "note": "Arrives within 7 days",
+      "isNew": true,
+      "ngn": 172000,
+      "gbp": 92,
+      "sizes": [
+        "One size"
+      ],
+      "stock": 10,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1591561954557-26941169b49e.jpg"
+      ],
+      "desc": "A soft floral print on a classic satchel shape. Roomy enough for a tablet, polished enough for a wedding.",
+      "details": [
+        "Printed coated canvas",
+        "Twin top handles",
+        "Turn lock closure",
+        "Inner zip pocket"
+      ]
+    },
+    {
+      "id": "lagoon-satchel",
+      "name": "Lagoon Satchel",
+      "cat": "bags-luggage",
+      "type": "Retail",
+      "status": "available",
+      "ngn": 134000,
+      "gbp": 72,
+      "sizes": [
+        "One size"
+      ],
+      "stock": 11,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1594223274512-ad4803739b7c.jpg"
+      ],
+      "desc": "Rich teal leather with a gold clasp. Fits a laptop sleeve, a diary and everything else a full day asks for.",
+      "details": [
+        "Pebbled leather",
+        "Gold tone clasp",
+        "Top handle and shoulder strap",
+        "Two inner pockets"
+      ]
+    },
+    {
+      "id": "cognac-brogue-derby",
+      "name": "Cognac Brogue Derby",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "ngn": 118000,
+      "gbp": 64,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "stock": 16,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1614252235316-8c857d38b5f4.jpg"
+      ],
+      "desc": "Perforated cognac leather with a sleek toe. The derby you reach for when the outfit needs to look considered.",
+      "details": [
+        "Perforated leather",
+        "Waxed laces",
+        "Leather sole",
+        "Padded collar"
+      ],
+      "audience": "Men"
+    },
+    {
+      "id": "heritage-double-monk",
+      "name": "Heritage Double Monk",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "preorder",
+      "note": "Arrives within 7 days",
+      "featured": true,
+      "ngn": 165000,
+      "gbp": 89,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "stock": 8,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1533867617858-e7b97e060509.jpg"
+      ],
+      "desc": "Twin buckles, burnished toes and a sturdy stacked heel. A shoe for weddings, boardrooms and everything between.",
+      "details": [
+        "Burnished leather",
+        "Twin buckle straps",
+        "Stacked heel",
+        "Goodyear style welt"
+      ],
+      "audience": "Men"
+    },
+    {
+      "id": "oxblood-lace-boot",
+      "name": "Oxblood Lace Boot",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "isNew": true,
+      "ngn": 149000,
+      "gbp": 79,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "stock": 13,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1608256246200-53e635b5b65f.jpg"
+      ],
+      "desc": "A deep oxblood ankle boot with a rugged sole for London rain and Lagos evenings alike.",
+      "details": [
+        "Full grain leather",
+        "Speed hook lacing",
+        "Commando sole",
+        "Cushioned insole"
+      ],
+      "audience": "Men"
+    },
+    {
+      "id": "sand-court-sneaker",
+      "name": "Sand Court Sneaker",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "featured": true,
+      "ngn": 68000,
+      "gbp": 36,
+      "sizes": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "stock": 26,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1603808033192-082d6919d3e1.jpg"
+      ],
+      "desc": "Clean white leather with a sand suede heel. Light, flexible and easy to style every single day.",
+      "details": [
+        "Leather and suede",
+        "Padded tongue",
+        "Rubber cupsole",
+        "Unisex sizing"
+      ],
+      "audience": "Unisex"
+    },
+    {
+      "id": "plum-canvas-low",
+      "name": "Plum Canvas Low",
+      "cat": "shoes-footwear",
+      "type": "Retail",
+      "status": "available",
+      "ngn": 42000,
+      "gbp": 23,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "stock": 30,
+      "min": 1,
+      "images": [
+        "assets/img/stock/1525966222134-fcfa99b8ae77.jpg"
+      ],
+      "desc": "A classic low top in deep plum canvas. The pair you throw on for errands, school runs and weekends.",
+      "details": [
+        "Cotton canvas upper",
+        "Vulcanised sole",
+        "Padded collar",
+        "Unisex sizing"
+      ],
+      "audience": "Unisex"
+    }
+  ]
+}

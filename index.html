@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Chicrestempire | Shoes, Bags and Little Steps</title>
-  <meta name="description" content="Handpicked shoes and bags for women, men, kids and babies. Retail and wholesale, delivered across Nigeria and the UK." />
+  <title>Chicrestempire | Premium Imports for Home, Style and Family</title>
+  <meta name="description" content="Solar, electronics, home appliances, fashion, beauty, hair and more. Handpicked, quality checked and delivered across Nigeria and the UK. Retail and wholesale." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2317121D'/%3E%3Cpath d='M31.5 10.4A15 15 0 1 0 31.5 29.6' fill='none' stroke='%23E35A35' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M15 13.5v13M15 13.5h10.5M15 20h7.5M15 26.5h10.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M31.5 5.2l1.35 3.85 3.85 1.35-3.85 1.35-1.35 3.85-1.35-3.85-3.85-1.35 3.85-1.35z' fill='%23F6A36A'/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#17121D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,11 +39,8 @@
       <a href="#home" class="logo" aria-label="Chicrestempire home"></a>
       <nav class="nav only-desktop" aria-label="Main">
         <a href="#shop" data-nav="shop">Shop all</a>
-        <a href="#shop-women" data-nav="shop-women">Women</a>
-        <a href="#shop-men" data-nav="shop-men">Men</a>
-        <a href="#shop-kids" data-nav="shop-kids">Kids</a>
-        <a href="#shop-baby" data-nav="shop-baby">Baby</a>
-        <a href="#shop-bags" data-nav="shop-bags">Bags</a>
+        <button class="nav-mega" data-act="mega" aria-expanded="false" aria-controls="mega">Categories <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <a href="#shop-wholesale" data-nav="shop-wholesale">Wholesale</a>
         <a href="#about" data-nav="about">Our story</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
@@ -54,6 +52,7 @@
         <button class="icon-btn" data-act="open-cart" aria-label="Cart" id="btnCart"><span class="badge" data-count="cart"></span></button>
       </div>
     </div>
+    <div class="mega" id="mega" hidden></div>
   </header>
 
   <main id="view" tabindex="-1"></main>
@@ -102,7 +101,7 @@
     <div class="wrap search-in">
       <div class="search-bar">
         <span class="s-ico"></span>
-        <input id="searchInput" type="search" placeholder="Search loafers, kids sneakers, bags" autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="Search solar, phones, wigs, perfume" autocomplete="off" />
         <button class="icon-btn" data-act="close-all" aria-label="Close search"></button>
       </div>
       <div class="search-chips" id="searchChips"></div>
