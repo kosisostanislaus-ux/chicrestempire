@@ -1105,3 +1105,6 @@ body { font-family: var(--sans); }
 .mega-side strong { font: 800 20px/1.15 var(--display); letter-spacing: -0.02em; }
 .mega-side .btn { justify-self: start; }
 @media (max-width: 1080px) { .mega { display: none !important; } }
+.pre-word .wm { display: inline-flex !important; flex-direction: column; color: #fff !important; }
+.pre-word .wm b { display: block; color: #fff; }
+.pre-word .wm em { display: block; }
